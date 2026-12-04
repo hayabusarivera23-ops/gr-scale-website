@@ -135,7 +135,7 @@ function OrderInner() {
   if (sent) return <SentScreen sent={sent} />
 
   const summary = (
-    <div ref={summaryRef} id="o-summary" className="card lg:sticky lg:top-24">
+    <div ref={summaryRef} id="o-summary" className="card">
       <div className="flex items-center gap-2 mb-4"><ShoppingCart className="h-5 w-5 text-brand-400" /><h2 className="text-lg font-bold text-white">Your order</h2></div>
       {items.length === 0 ? (
         <p className="text-sm text-[var(--text-muted)]">Nothing picked yet. Tap the services you want and your total shows up here.</p>
@@ -168,7 +168,7 @@ function OrderInner() {
 
   return (
     <div className="pt-24 pb-28 lg:pb-0">
-      <section className="section pb-6">
+      <section className="px-4 pt-10 pb-8 md:pt-14 md:pb-10">
         <div className="container-site text-center max-w-2xl">
           <span className="badge mb-4">Build your order</span>
           <h1 className="h1 mb-4">Pick what you want. We build it.</h1>
@@ -176,7 +176,7 @@ function OrderInner() {
         </div>
       </section>
 
-      <section className="section pt-0">
+      <section className="px-4 pb-20 md:pb-28">
         <div className="container-site grid gap-8 lg:grid-cols-[1fr_340px] items-start">
           <form onSubmit={onSubmit} className="flex flex-col gap-8">
             {/* 1. Business type */}
@@ -322,7 +322,7 @@ function OrderInner() {
             </div>
           </form>
 
-          <aside className="hidden lg:block">{summary}</aside>
+          <aside className="hidden lg:block lg:sticky lg:top-24 self-start">{summary}</aside>
         </div>
       </section>
 
