@@ -6,8 +6,10 @@
  * buttons, so nothing broken ever shows.
  *
  *   NEXT_PUBLIC_AI_PHONE        the Twilio number Ava (the AI receptionist) answers, e.g. +18135551234
- *   NEXT_PUBLIC_STRIPE_SETUP    Stripe payment link for the $297 setup
- *   NEXT_PUBLIC_STRIPE_MONTHLY  Stripe payment link for the $147/mo founding plan
+ *   NEXT_PUBLIC_STRIPE_BUNDLE   optional override for the Front Desk Bundle checkout link below
+ *
+ * The Front Desk Bundle checkout is one Stripe Payment Link: $297 setup today + $147/mo founding plan.
+ * After paying, Stripe sends the buyer to /start?plan=Front%20Desk%20Bundle&paid=1 (the setup form).
  */
 
 const digits = (s: string) => s.replace(/\D/g, '')
@@ -25,8 +27,8 @@ export const SITE = {
     tel: '+1' + PHONE_DIGITS,
     pretty: `(${PHONE_DIGITS.slice(0, 3)}) ${PHONE_DIGITS.slice(3, 6)}-${PHONE_DIGITS.slice(6)}`,
   } : null,
-  stripeSetup: (process.env.NEXT_PUBLIC_STRIPE_SETUP || '').trim(),
-  stripeMonthly: (process.env.NEXT_PUBLIC_STRIPE_MONTHLY || '').trim(),
+  /** Front Desk Bundle checkout (Stripe Payment Link, public URL) */
+  stripeBundle: (process.env.NEXT_PUBLIC_STRIPE_BUNDLE || 'https://buy.stripe.com/28EaEX857eYzfMG40w0VO04').trim(),
 }
 
 /** Prices — change here and every page updates. */

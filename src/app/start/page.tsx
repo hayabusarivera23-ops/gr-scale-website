@@ -34,6 +34,8 @@ function Field({ id, title, hint, children, wide }: { id: string; title: string;
 function StartInner() {
   const params = useSearchParams()
   const plan = params.get('plan') || ''
+  const paid = params.get('paid') === '1'
+  const sid = (params.get('session_id') || '').replace(/[^A-Za-z0-9_]/g, '').slice(0, 100)
   const [status, setStatus] = useState<'idle' | 'sending' | 'sent' | 'error'>('idle')
   const [err, setErr] = useState('')
   const [f, setF] = useState({
@@ -49,7 +51,8 @@ function StartInner() {
     if (!f.agree) { setStatus('error'); setErr('Please check the box to agree to the terms.'); return }
     setStatus('sending'); setErr('')
     try {
-      await submitLead({ form: 'setup', source: 'Client setup form', ...f })
+      const note = paid ? `[Paid through Stripe checkout${sid ? ' ' + sid : ''}] ` : ''
+      await submitLead({ form: 'setup', source: paid ? 'Client setup form (after Stripe payment)' : 'Client setup form', ...f, message: (note + f.message).slice(0, 500) })
       setStatus('sent')
     } catch (er) {
       setStatus('error'); setErr(er instanceof Error ? er.message : 'Something went wrong. Please try again.')
@@ -60,9 +63,19 @@ function StartInner() {
     <div className="pt-24">
       <section className="section pb-6">
         <div className="container-site text-center max-w-2xl">
-          <span className="badge mb-4">New client setup</span>
-          <h1 className="h1 mb-4">Let&apos;s get your business set up.</h1>
-          <p className="lead">5 minutes. Answer what you can and skip what you don&apos;t know — Gio will text you about anything missing.</p>
+          {paid ? (
+            <>
+              <span className="badge mb-4">Payment received · thank you</span>
+              <h1 className="h1 mb-4">You&apos;re in. Let&apos;s set up your business.</h1>
+              <p className="lead">Last step: 5 minutes. Answer what you can and skip what you don&apos;t know — Gio will text you about anything missing.</p>
+            </>
+          ) : (
+            <>
+              <span className="badge mb-4">New client setup</span>
+              <h1 className="h1 mb-4">Let&apos;s get your business set up.</h1>
+              <p className="lead">5 minutes. Answer what you can and skip what you don&apos;t know — Gio will text you about anything missing.</p>
+            </>
+          )}
         </div>
       </section>
 

@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { ArrowRight, CheckCircle, Clock, CalendarCheck, MapPin, MessageSquareText, Bot, Star } from 'lucide-react'
-import { AGENTS, STAGES, PRICE } from '@/lib/site'
+import { AGENTS, STAGES, PRICE, SITE } from '@/lib/site'
 
 export const metadata: Metadata = {
   title: 'Services — GR Scale | Website, Google Profile, Text-Back, Reviews, AI Receptionist',
@@ -101,7 +101,9 @@ export default function ServicesPage() {
             <p className="text-xs text-[var(--text-dim)] mt-1">Founding price for the first {PRICE.foundingSpots} businesses (then ${PRICE.bundle}/mo)</p>
             <div className="mt-5 flex flex-col sm:flex-row gap-3 justify-center">
               <Link href="/book?plan=Front%20Desk%20Bundle" className="btn-primary justify-center px-6 py-3">Get a free demo <ArrowRight className="h-4 w-4" /></Link>
-              <Link href="/pricing" className="btn-ghost justify-center px-6 py-3">All prices</Link>
+              {SITE.stripeBundle
+                ? <a href={SITE.stripeBundle} className="btn-ghost justify-center px-6 py-3" rel="noopener">Start now</a>
+                : <Link href="/pricing" className="btn-ghost justify-center px-6 py-3">All prices</Link>}
             </div>
           </div>
         </div>

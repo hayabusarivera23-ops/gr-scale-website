@@ -19,20 +19,20 @@ const BUNDLE = [
 ]
 
 const PAY_STEPS = [
-  'We build your free demo first.',
-  'You like it → you get two links by text: the setup fee and the monthly plan.',
-  'You fill in a 5-minute setup form. Your website goes live within 48 hours, your Google profile within 3 days, and texting as soon as the carriers approve it (usually 1–2 weeks).',
+  'Tap Start now, or get a free demo first if you want to see it before you pay.',
+  `Pay securely with Stripe: $${PRICE.setup} setup today, then $${PRICE.founding}/mo. Cancel anytime with 14 days’ notice.`,
+  'Stripe takes you straight to a 5-minute setup form. Your website goes live within 48 hours, your Google profile within 3 days, and texting as soon as the carriers approve it (usually 1–2 weeks).',
 ]
 
 export default function PricingPage() {
-  const canPay = !!(SITE.stripeSetup && SITE.stripeMonthly)
+  const canPay = !!SITE.stripeBundle
   return (
     <div className="pt-24">
       <section className="section pb-0">
         <div className="container-site text-center max-w-3xl">
           <span className="badge mb-4">Pricing</span>
           <h1 className="h1 mb-4">Simple prices. Free demo first.</h1>
-          <p className="lead">One setup fee, one monthly price. No contracts. You see your demo before you pay anything.</p>
+          <p className="lead">One setup fee, one monthly price. No contracts. Start today, or see a free demo first.</p>
         </div>
       </section>
 
@@ -52,8 +52,10 @@ export default function PricingPage() {
                   + ${PRICE.setup} one-time setup. Regular price ${PRICE.bundle}/mo — founding businesses keep ${PRICE.founding}/mo for as long as they stay.
                 </p>
                 <div className="flex flex-col sm:flex-row gap-3">
-                  <Link href="/book?plan=Front%20Desk%20Bundle" className="btn-primary justify-center px-6 py-3">Get a free demo <ArrowRight className="h-4 w-4" /></Link>
+                  {canPay && <a href={SITE.stripeBundle} className="btn-primary justify-center px-6 py-3" rel="noopener">Start now <ArrowRight className="h-4 w-4" /></a>}
+                  <Link href="/book?plan=Front%20Desk%20Bundle" className={(canPay ? 'btn-ghost' : 'btn-primary') + ' justify-center px-6 py-3'}>Get a free demo{!canPay && <ArrowRight className="h-4 w-4" />}</Link>
                 </div>
+                {canPay && <p className="text-xs text-[var(--text-dim)] mt-3">Secure checkout by Stripe: ${PRICE.setup} today, then ${PRICE.founding}/mo.</p>}
               </div>
               <ul className="flex flex-col gap-3">
                 {BUNDLE.map(t => (
@@ -103,10 +105,9 @@ export default function PricingPage() {
           {canPay && (
             <div className="card mt-8 text-center">
               <CreditCard className="h-6 w-6 text-brand-400 mx-auto mb-3" />
-              <p className="text-sm text-[var(--text-muted)] mb-4">Already saw your demo and ready to start? Pay securely with Stripe:</p>
+              <p className="text-sm text-[var(--text-muted)] mb-4">Ready for the Front Desk Bundle? ${PRICE.setup} setup today, then ${PRICE.founding}/mo, all in one secure Stripe checkout.</p>
               <div className="flex flex-col sm:flex-row gap-3 justify-center">
-                <a href={SITE.stripeSetup} className="btn-primary justify-center px-6 py-3" rel="noopener">Pay ${PRICE.setup} setup</a>
-                <a href={SITE.stripeMonthly} className="btn-ghost justify-center px-6 py-3" rel="noopener">Start ${PRICE.founding}/mo plan</a>
+                <a href={SITE.stripeBundle} className="btn-primary justify-center px-6 py-3" rel="noopener">Start the Front Desk Bundle <ArrowRight className="h-4 w-4" /></a>
               </div>
             </div>
           )}

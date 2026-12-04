@@ -25,7 +25,7 @@ const FAQS = [
     items: [
       { q: 'How much does it cost?', a: 'The Front Desk Bundle (website + booking, missed-call text-back, Review Getter) is $297 setup + $197/mo. The first 5 businesses get the founding price: $147/mo for as long as they stay. Single agents start at $67/mo. Full list on the pricing page.' },
       { q: 'Is there a contract?', a: 'No. Month to month. Cancel anytime with 14 days notice.' },
-      { q: 'When do I pay?', a: 'Only after you see your free demo and say yes. You get a secure Stripe link for the setup fee and the monthly plan.' },
+      { q: 'When do I pay?', a: 'Whenever you are ready. Most shops see a free demo first. To start, tap Start now on the pricing page: one secure Stripe checkout for the $297 setup and the $147/mo plan, then a 5-minute setup form.' },
     ],
   },
   {

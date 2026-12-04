@@ -198,7 +198,9 @@ export default function HomePage() {
                   </p>
                   <div className="mt-8 flex flex-col sm:flex-row gap-3">
                     <Link href="/book?plan=Front%20Desk%20Bundle" className="btn-primary px-6 py-3">Get a free demo <ArrowRight className="h-4 w-4" /></Link>
-                    <Link href="/pricing" className="btn-ghost px-6 py-3">All prices</Link>
+                    {SITE.stripeBundle
+                      ? <a href={SITE.stripeBundle} className="btn-ghost px-6 py-3" rel="noopener">Start now</a>
+                      : <Link href="/pricing" className="btn-ghost px-6 py-3">All prices</Link>}
                   </div>
                 </div>
                 <ul className="flex flex-col gap-3">
