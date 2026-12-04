@@ -6,6 +6,8 @@ import Link from 'next/link'
 import { CheckCircle, AlertCircle, ArrowRight, ClipboardList } from 'lucide-react'
 import { submitLead } from '@/lib/submitLead'
 import { AGENTS } from '@/lib/site'
+import { IndustrySelect, usePrefillIndustry } from '@/components/BizPicker'
+import { copyFor } from '@/lib/business'
 
 const PLANS = ['Front Desk Bundle', ...AGENTS.map(a => a.name)]
 const CARRIERS = ['AT&T', 'Verizon', 'T-Mobile', 'Spectrum', 'Xfinity', 'Landline / VoIP', 'Other', 'Not sure']
@@ -39,10 +41,12 @@ function StartInner() {
   const [status, setStatus] = useState<'idle' | 'sending' | 'sent' | 'error'>('idle')
   const [err, setErr] = useState('')
   const [f, setF] = useState({
-    name: '', business: '', phone: '', email: '', plan: PLANS.includes(plan) ? plan : 'Front Desk Bundle',
+    name: '', business: '', phone: '', email: '', industry: '', plan: PLANS.includes(plan) ? plan : 'Front Desk Bundle',
     address: '', hours: '', services: '', booking: '', website: '', gbp: '', bizphone: '', carrier: '',
     photos: '', voice: '', message: '', agree: false, company_url: '',
   })
+  const biz = usePrefillIndustry(f.industry, v => setF(x => ({ ...x, industry: v })))
+  const c = copyFor(biz)
   const set = (k: keyof typeof f) => (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) =>
     setF({ ...f, [k]: e.target.type === 'checkbox' ? (e.target as HTMLInputElement).checked : e.target.value })
 
@@ -98,7 +102,10 @@ function StartInner() {
                 <Field id="s-biz" title="Business name *"><input id="s-biz" required autoComplete="organization" className={input} value={f.business} onChange={set('business')} /></Field>
                 <Field id="s-phone" title="Your cell (for texts from Gio) *"><input id="s-phone" required type="tel" inputMode="tel" autoComplete="tel" className={input} value={f.phone} onChange={set('phone')} /></Field>
                 <Field id="s-email" title="Email"><input id="s-email" type="email" autoComplete="email" className={input} value={f.email} onChange={set('email')} /></Field>
-                <Field id="s-plan" title="What you signed up for" wide>
+                <Field id="s-ind" title="Type of business *">
+                  <IndustrySelect id="s-ind" required value={f.industry} onChange={v => setF(x => ({ ...x, industry: v }))} className={input + ' bg-[#0d1117]'} />
+                </Field>
+                <Field id="s-plan" title="What you signed up for">
                   <select id="s-plan" className={input + ' bg-[#0d1117]'} value={f.plan} onChange={set('plan')}>{PLANS.map(p => <option key={p} value={p}>{p}</option>)}</select>
                 </Field>
               </div>
@@ -108,9 +115,9 @@ function StartInner() {
                 <Field id="s-addr" title="Address (or area you serve)" wide><input id="s-addr" autoComplete="street-address" className={input} value={f.address} onChange={set('address')} placeholder="1234 N Dale Mabry Hwy, Tampa — or “mobile, all of Tampa”" /></Field>
                 <Field id="s-hours" title="Hours" wide><input id="s-hours" className={input} value={f.hours} onChange={set('hours')} placeholder="Tue–Sat 9–7, Sun 10–3, closed Mon" /></Field>
                 <Field id="s-svc" title="Services and prices" hint="One per line is perfect. Skip prices you don't want shown." wide>
-                  <textarea id="s-svc" rows={5} className={input} value={f.services} onChange={set('services')} placeholder={'Haircut — $30\nFade + beard — $40\nKids cut — $20'} />
+                  <textarea id="s-svc" rows={5} className={input} value={f.services} onChange={set('services')} placeholder={c.services.map(([n, p]) => `${n} — ${p}`).join('\n')} />
                 </Field>
-                <Field id="s-book" title="Booking link you use now" hint="Booksy, Square, Vagaro, StyleSeat… Or write “set one up for me”."><input id="s-book" className={input} value={f.booking} onChange={set('booking')} /></Field>
+                <Field id="s-book" title="Booking link you use now" hint={`${c.booking} Or write “set one up for me”.`}><input id="s-book" className={input} value={f.booking} onChange={set('booking')} /></Field>
                 <Field id="s-web" title="Current website (if any)"><input id="s-web" className={input} value={f.website} onChange={set('website')} placeholder="yourshop.com or none" /></Field>
                 <Field id="s-gbp" title="Google Maps listing" hint="Paste the link, or write “none” / “not sure”." wide><input id="s-gbp" className={input} value={f.gbp} onChange={set('gbp')} /></Field>
               </div>

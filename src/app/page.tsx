@@ -1,39 +1,29 @@
 import Link from 'next/link'
-import {
-  ArrowRight, CheckCircle, PhoneMissed, MessageSquareText, Star, Bot, CalendarCheck,
-  MapPin, PhoneCall, Sparkles, Rocket, ShieldCheck,
-} from 'lucide-react'
-import { Reveal, TypeWords, Magnetic, Aurora, GlowDivider, Marquee, ScrollProgress } from '@/components/FX'
-import { SITE, PRICE, AGENTS, STAGES } from '@/lib/site'
+import { ArrowRight, CheckCircle, Clock } from 'lucide-react'
+import { Reveal, ScrollProgress } from '@/components/FX'
+import HomeHero from '@/components/HomeHero'
+import { BookingSiteMock, GoogleProfileMock, MissedCallCardMock, ReviewMock, SetupFormMock, AlertMock } from '@/components/Mockups'
+import { SITE, PRICE, AGENTS } from '@/lib/site'
 
-const ICONS: Record<string, typeof Bot> = {
-  website: CalendarCheck,
-  textback: MessageSquareText,
-  reviews: Star,
-  receptionist: Bot,
-  google: MapPin,
-}
-
-const PROBLEMS = [
-  { icon: PhoneMissed, title: 'You’re busy. The phone rings.', text: 'You’re mid-cut or on a job. Nobody picks up — and most people don’t leave a voicemail.' },
-  { icon: ArrowRight, title: 'They call the next shop.', text: 'A missed call isn’t a missed call. It’s a customer who just booked with somebody else.' },
-  { icon: Star, title: 'Fewer reviews, lower on Maps.', text: 'Happy customers forget to review. The shop with more reviews shows up first on Google.' },
+/* The one offer, shown as 4 pictures. */
+const GETS = [
+  { key: 'site', title: 'Website with online booking', text: 'A simple site where customers see your prices and book a time without calling you.', pic: <div className="origin-top scale-[0.66]"><BookingSiteMock /></div> },
+  { key: 'google', title: 'Google profile set up right', text: 'Correct hours, phone, photos and a Book button, so you show up on Google Maps.', pic: <div className="origin-top scale-[0.82] w-[300px]"><GoogleProfileMock /></div> },
+  { key: 'text', title: 'Missed-call text-back', text: 'Can’t pick up? The caller gets a text with your booking link in seconds.', pic: <div className="origin-top scale-[0.82] w-[300px]"><MissedCallCardMock /></div> },
+  { key: 'reviews', title: 'More Google reviews', text: 'After each visit, customers get a quick review request, plus a QR card for your counter.', pic: <div className="origin-top scale-[0.82] w-[300px]"><ReviewMock /></div> },
 ]
 
 const STEPS = [
-  { icon: Sparkles, step: '01', title: 'Free demo', text: 'We build a demo for your business — your name, your services, your booking link. You see it before you pay anything.' },
-  { icon: Rocket, step: '02', title: 'We set it all up', text: 'You say yes, we do the setup: website live in 48 hours, Google profile in 3 days, texting as soon as the carriers approve it. You keep your phone number.' },
-  { icon: ShieldCheck, step: '03', title: 'It runs for you', text: 'Calls answered, missed calls texted back, reviews requested — every lead lands on your phone.' },
+  { n: '1', title: 'Say yes and fill out a 5-minute form', text: `Tap Start now and pay the $${PRICE.setup} setup. Then tell us your hours, services and prices. Want to see it first? Get a free demo.`, pic: <SetupFormMock /> },
+  { n: '2', title: 'We build everything for you', text: 'You don’t touch any tech. Website live in 48 hours, Google profile in about 3 days, texting once the phone carriers approve it (usually 1 to 2 weeks).', pic: null },
+  { n: '3', title: 'New customers come to you', text: 'Missed callers get a text, customers book themselves, and reviews start coming in. You see it all on your phone.', pic: <AlertMock /> },
 ]
 
-const BUNDLE_INCLUDES = [
-  'Website with online booking',
-  'Google Profile setup ($197 value)',
-  'Missed-call text-back',
-  'Review Getter + counter QR card',
-  'All setup done for you',
-  'Edits and support by text',
-  'Month to month — cancel anytime',
+const TIMELINE = [
+  ['Today', 'You pay the setup and send the form'],
+  ['48 hours', 'Your website with booking is live'],
+  ['About 3 days', 'Your Google profile is fixed up'],
+  ['1 to 2 weeks', 'Texting is approved and turned on'],
 ]
 
 const REAL_WORK = [
@@ -42,174 +32,58 @@ const REAL_WORK = [
 ]
 
 const FAQS = [
-  { q: 'Does the AI receptionist sound like a robot?', a: 'It sounds like a friendly front-desk person and it always says it’s an AI assistant. It’s in early access right now, so spots are limited.' },
-  { q: 'Why does texting take 1–2 weeks?', a: 'US phone carriers require every business that sends texts to be registered and approved. We file it for you on day one. Your website, booking and Google profile go live while you wait.' },
-  { q: 'Do I need a new phone number?', a: 'No. You keep your number. We connect the agents to it, so nothing changes for your regulars.' },
+  { q: 'Do I need a new phone number?', a: 'No. You keep your number. We only forward the calls you don’t answer.' },
   { q: 'Is there a contract?', a: 'No. Month to month. Cancel anytime with 14 days’ notice.' },
-  { q: 'I already have a website. Can I still use this?', a: 'Yes. We plug the agents into the site you have, or build you a new one if yours is slowing you down.' },
-  { q: 'What does the free demo cost?', a: 'Nothing. We build it first. If you don’t like it, you don’t pay.' },
-  { q: 'Who is behind GR Scale?', a: 'Gio Rivera, based in Tampa. One person you can text, who sets it up and keeps it running.' },
+  { q: 'Why does texting take 1 to 2 weeks?', a: 'US phone carriers make every business that sends texts register first. We file it for you on day one. Your website and Google profile go live while you wait.' },
+  { q: 'I already have a website. Can I still use this?', a: 'Yes. We add booking, text-back and reviews to the site you have, or build you a new one if yours is slowing you down.' },
+  { q: 'What does the free demo cost?', a: 'Nothing. We build a demo for your business first. If you don’t like it, you don’t pay.' },
 ]
 
 export default function HomePage() {
-  const phone = SITE.phone
   return (
     <div className="overflow-x-hidden">
-      {/* ── HERO ── */}
-      <section className="relative flex min-h-[92vh] flex-col items-center justify-center px-4 pt-28 pb-16 text-center overflow-hidden">
-        <ScrollProgress />
-        <div aria-hidden className="hero-grid" />
-        <Aurora />
+      <ScrollProgress />
+      <HomeHero />
 
-        <div className="badge-beam reveal-up mb-6">
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 text-xs text-[var(--text-muted)]">
-            <MapPin className="h-3.5 w-3.5 text-brand-400" />
-            Tampa Bay · Get found, get booked, get reviews
-          </div>
-        </div>
-
-        <h1 className="h1 reveal-up rd-1 mb-5 max-w-4xl">
-          Never lose another customer to a{' '}
-          <span className="text-gradient">missed call.</span>
-        </h1>
-
-        <p className="lead reveal-up rd-2 mb-8 max-w-2xl">
-          GR Scale sets up your website, Google profile, online booking, missed-call text-back and review requests for{' '}
-          <TypeWords words={['barbershops', 'salons', 'HVAC pros', 'lawn care', 'auto detailers']} className="text-brand-400 font-semibold" />
-          {' '}— while you work.
-        </p>
-
-        <div className="reveal-up rd-3 flex flex-col sm:flex-row items-center gap-4">
-          <Magnetic>
-            <Link href="/book" className="btn-primary pulse-glow px-8 py-4 text-base">
-              Get a free demo <ArrowRight className="h-4 w-4" />
-            </Link>
-          </Magnetic>
-          {phone ? (
-            <a href={`tel:${phone.tel}`} className="btn-ghost px-8 py-4 text-base">
-              <PhoneCall className="h-4 w-4" /> Call our AI: {phone.pretty}
-            </a>
-          ) : (
-            <Link href="/pricing" className="btn-ghost px-8 py-4 text-base">See pricing</Link>
-          )}
-        </div>
-
-        <div className="reveal-up rd-4 mt-10 flex flex-wrap items-center justify-center gap-x-6 gap-y-3 text-sm text-[var(--text-muted)]">
-          {['Free demo before you pay', 'Website live in 48 hours', 'No contracts', `Founding price $${PRICE.founding}/mo`].map(t => (
-            <span key={t} className="flex items-center gap-2"><CheckCircle className="h-4 w-4 text-brand-400" /> {t}</span>
-          ))}
-        </div>
-      </section>
-
-      <Marquee items={['Barbershops', 'Salons', 'HVAC', 'Lawn Care', 'Auto Detailing', 'Nail Salons', 'Plumbing', 'Pressure Washing', 'Pet Grooming', 'Cleaning']} />
-      <GlowDivider />
-
-      {/* ── PROBLEM ── */}
-      <section className="section bg-[#0d1117]">
-        <div className="container-site max-w-5xl">
-          <Reveal className="text-center mb-12">
-            <span className="badge mb-4">The problem</span>
-            <h2 className="h2">Every missed call is money walking out the door.</h2>
-          </Reveal>
-          <div className="grid gap-6 md:grid-cols-3">
-            {PROBLEMS.map((p, i) => {
-              const Icon = p.icon
-              return (
-                <Reveal key={p.title} delay={i * 120}>
-                  <div className="card h-full">
-                    <Icon className="h-6 w-6 text-brand-400 mb-4" />
-                    <h3 className="text-lg font-bold text-white mb-2">{p.title}</h3>
-                    <p className="text-sm text-[var(--text-muted)] leading-relaxed">{p.text}</p>
-                  </div>
-                </Reveal>
-              )
-            })}
-          </div>
-        </div>
-      </section>
-
-      {/* ── AGENTS ── */}
-      <section id="agents" className="section">
+      {/* ── WHAT YOU GET ── */}
+      <section id="bundle" className="section bg-[#0d1117]">
         <div className="container-site max-w-6xl">
           <Reveal className="text-center mb-12">
-            <span className="badge mb-4">Services</span>
-            <h2 className="h2 mb-4">Everything your business needs to run.</h2>
-            <p className="lead max-w-2xl mx-auto">Get found, get booked, get reviews. Start with one service or get the bundle that covers all three.</p>
+            <span className="badge mb-4">One package · done for you</span>
+            <h2 className="h2 mb-4">The Front Desk Bundle</h2>
+            <p className="lead max-w-2xl mx-auto">Four things that bring you more customers. We set up all of it.</p>
           </Reveal>
-          <div className="flex flex-col gap-10">
-            {STAGES.map(st => (
-              <div key={st.id}>
-                <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-1 mb-4">
-                  <h3 className="text-2xl font-extrabold text-white">{st.title}</h3>
-                  <p className="text-sm text-[var(--text-muted)]">{st.line}</p>
+          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+            {GETS.map((g, i) => (
+              <Reveal key={g.key} delay={i * 90}>
+                <div className="card h-full !p-0 overflow-hidden flex flex-col">
+                  <div className="relative h-[300px] overflow-hidden bg-[radial-gradient(ellipse_at_top,rgba(14,165,233,0.16),transparent_70%)] flex justify-center pt-7" aria-hidden>
+                    {g.pic}
+                  </div>
+                  <div className="p-5 border-t border-white/5">
+                    <h3 className="text-lg font-bold text-white mb-1.5 flex items-start gap-2"><CheckCircle className="h-5 w-5 text-emerald-400 shrink-0 mt-0.5" />{g.title}</h3>
+                    <p className="text-sm text-[var(--text-muted)] leading-relaxed">{g.text}</p>
+                  </div>
                 </div>
-                <div className="grid gap-6 sm:grid-cols-2">
-                  {AGENTS.filter(a => a.stage === st.id).map((a, i) => {
-                    const Icon = ICONS[a.id] || Bot
-                    return (
-                      <Reveal key={a.id} delay={i * 100}>
-                        <div className="card h-full flex flex-col">
-                          <div className="flex items-start justify-between gap-4 mb-4">
-                            <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-brand-500/10 border border-brand-500/20">
-                              <Icon className="h-6 w-6 text-brand-400" />
-                            </div>
-                            {a.status === 'early'
-                              ? <span className="text-[11px] font-bold uppercase tracking-wider text-amber-300 bg-amber-500/10 border border-amber-500/20 rounded-full px-2.5 py-1">Early access</span>
-                              : a.bundle && <span className="text-[11px] font-bold uppercase tracking-wider text-emerald-400 bg-emerald-500/10 border border-emerald-500/20 rounded-full px-2.5 py-1">In the bundle</span>}
-                          </div>
-                          <h4 className="text-xl font-bold text-white mb-1">{a.name}</h4>
-                          <p className="text-sm font-semibold text-brand-300 mb-3">{a.short}</p>
-                          <p className="text-sm text-[var(--text-muted)] leading-relaxed flex-1">{a.does}</p>
-                          <div className="mt-5 flex items-center justify-between gap-3">
-                            <p className="text-sm font-bold text-white">{a.price}</p>
-                            <p className="text-xs text-[var(--text-dim)] text-right">{a.setup}</p>
-                          </div>
-                        </div>
-                      </Reveal>
-                    )
-                  })}
-                </div>
-              </div>
+              </Reveal>
             ))}
           </div>
-          <div className="text-center mt-10">
-            <Link href="/services" className="btn-ghost">See exactly what you get with each service <ArrowRight className="h-4 w-4" /></Link>
-          </div>
-        </div>
-      </section>
 
-      {/* ── BUNDLE ── */}
-      <section id="bundle" className="section bg-[#0d1117]">
-        <div className="container-site max-w-4xl">
-          <Reveal>
-            <div className="card glow-brand border-brand-500/30 p-8 md:p-12">
-              <div className="grid gap-10 md:grid-cols-2 items-center">
+          {/* Price */}
+          <Reveal className="mt-10">
+            <div className="card glow-brand border-brand-500/30 p-7 md:p-10">
+              <div className="grid gap-8 md:grid-cols-[1fr_auto] items-center">
                 <div>
-                  <span className="badge mb-4">Most shops pick this</span>
-                  <h2 className="h2 mb-3">Front Desk Bundle</h2>
-                  <p className="text-[var(--text-muted)] mb-6">Website + booking, Google profile setup, missed-call text-back and the Review Getter — everything a local business needs to get found, booked and reviewed.</p>
-                  <div className="flex items-end gap-2 mb-1">
-                    <span className="text-5xl font-extrabold text-white">${PRICE.founding}</span>
-                    <span className="text-[var(--text-muted)] mb-2">/month</span>
-                  </div>
-                  <p className="text-sm text-[var(--text-muted)]">
-                    + ${PRICE.setup} one-time setup · founding price for the first {PRICE.foundingSpots} businesses
-                    {' '}(then ${PRICE.bundle}/mo)
+                  <p className="text-sm font-semibold text-brand-300 mb-2">Price</p>
+                  <p className="text-4xl md:text-5xl font-extrabold text-white">${PRICE.setup} <span className="text-xl md:text-2xl font-bold text-[var(--text-muted)]">setup</span> + ${PRICE.founding}<span className="text-xl md:text-2xl font-bold text-[var(--text-muted)]">/month</span></p>
+                  <p className="mt-3 text-sm text-[var(--text-muted)] max-w-xl">
+                    Founding price for the first {PRICE.foundingSpots} businesses, then ${PRICE.bundle}/month. Month to month, cancel anytime. Edits and help by text are included.
                   </p>
-                  <div className="mt-8 flex flex-col sm:flex-row gap-3">
-                    <Link href="/book?plan=Front%20Desk%20Bundle" className="btn-primary px-6 py-3">Get a free demo <ArrowRight className="h-4 w-4" /></Link>
-                    {SITE.stripeBundle
-                      ? <a href={SITE.stripeBundle} className="btn-ghost px-6 py-3" rel="noopener">Start now</a>
-                      : <Link href="/pricing" className="btn-ghost px-6 py-3">All prices</Link>}
-                  </div>
                 </div>
-                <ul className="flex flex-col gap-3">
-                  {BUNDLE_INCLUDES.map(t => (
-                    <li key={t} className="flex items-center gap-3 text-sm text-white/90">
-                      <CheckCircle className="h-5 w-5 text-emerald-400 shrink-0" /> {t}
-                    </li>
-                  ))}
-                </ul>
+                <div className="flex flex-col gap-3 min-w-[220px]">
+                  <a href={SITE.stripeBundle} rel="noopener" className="btn-primary justify-center px-6 py-4 text-base">Start now <ArrowRight className="h-4 w-4" /></a>
+                  <Link href="/book?plan=Front%20Desk%20Bundle" className="btn-ghost justify-center px-6 py-3">Get a free demo first</Link>
+                </div>
               </div>
             </div>
           </Reveal>
@@ -218,27 +92,43 @@ export default function HomePage() {
 
       {/* ── HOW IT WORKS ── */}
       <section id="how" className="section">
-        <div className="container-site max-w-5xl">
+        <div className="container-site max-w-6xl">
           <Reveal className="text-center mb-12">
             <span className="badge mb-4">How it works</span>
             <h2 className="h2">Three steps. You don&apos;t touch any tech.</h2>
           </Reveal>
           <div className="grid gap-6 md:grid-cols-3">
-            {STEPS.map((s, i) => {
-              const Icon = s.icon
-              return (
-                <Reveal key={s.step} delay={i * 120}>
-                  <div className="card h-full">
-                    <div className="flex items-center gap-3 mb-4">
-                      <span className="text-sm font-black text-brand-400">{s.step}</span>
-                      <Icon className="h-5 w-5 text-brand-400" />
-                    </div>
-                    <h3 className="text-lg font-bold text-white mb-2">{s.title}</h3>
-                    <p className="text-sm text-[var(--text-muted)] leading-relaxed">{s.text}</p>
+            {STEPS.map((s, i) => (
+              <Reveal key={s.n} delay={i * 110}>
+                <div className="card h-full flex flex-col">
+                  <div className="flex items-center gap-3 mb-3">
+                    <span className="flex h-9 w-9 items-center justify-center rounded-full bg-brand-500 text-base font-black text-white">{s.n}</span>
+                    <h3 className="text-lg font-bold text-white leading-snug">{s.title}</h3>
                   </div>
-                </Reveal>
-              )
-            })}
+                  <p className="text-sm text-[var(--text-muted)] leading-relaxed mb-6">{s.text}</p>
+                  <div className="mt-auto pt-2" aria-hidden>
+                    {s.pic || (
+                      <div className="relative mx-auto w-full max-w-[300px] rounded-2xl border border-white/10 bg-[#0d1117] p-4">
+                        {TIMELINE.map(([when, what], j) => (
+                          <div key={when} className="flex gap-3 pb-3 last:pb-0">
+                            <div className="flex flex-col items-center">
+                              <span className={`flex h-6 w-6 items-center justify-center rounded-full ${j === 0 ? 'bg-brand-500' : 'bg-white/10'}`}>
+                                {j === 0 ? <CheckCircle className="h-3.5 w-3.5 text-white" /> : <Clock className="h-3.5 w-3.5 text-brand-300" />}
+                              </span>
+                              {j < TIMELINE.length - 1 && <span className="mt-1 w-px flex-1 bg-white/10" />}
+                            </div>
+                            <div className="pb-1">
+                              <p className="text-[12px] font-bold text-white">{when}</p>
+                              <p className="text-[12px] text-[var(--text-muted)]">{what}</p>
+                            </div>
+                          </div>
+                        ))}
+                      </div>
+                    )}
+                  </div>
+                </div>
+              </Reveal>
+            ))}
           </div>
         </div>
       </section>
@@ -261,13 +151,41 @@ export default function HomePage() {
             ))}
           </div>
           <div className="text-center mt-8">
-            <Link href="/demos" className="btn-ghost">See demo sites by industry <ArrowRight className="h-4 w-4" /></Link>
+            <Link href="/demos" className="btn-ghost">See demo sites for your type of business <ArrowRight className="h-4 w-4" /></Link>
+          </div>
+        </div>
+      </section>
+
+      {/* ── ADD-ONS ── */}
+      <section id="add-ons" className="section">
+        <div className="container-site max-w-3xl">
+          <Reveal className="text-center mb-8">
+            <span className="badge mb-4">Only need one piece?</span>
+            <h2 className="h2 mb-3">Single services</h2>
+            <p className="lead">Most businesses get the bundle. You can also get one service on its own.</p>
+          </Reveal>
+          <div className="card !p-0 divide-y divide-white/5">
+            {AGENTS.map(a => (
+              <div key={a.id} className="flex flex-col sm:flex-row sm:items-center justify-between gap-1 sm:gap-6 px-5 py-4">
+                <div className="min-w-0">
+                  <p className="font-semibold text-white">
+                    {a.name}
+                    {a.status === 'early' && <span className="ml-2 align-middle text-[10px] font-bold uppercase tracking-wider text-amber-300 bg-amber-500/10 border border-amber-500/20 rounded-full px-2 py-0.5">Early access</span>}
+                  </p>
+                  <p className="text-sm text-[var(--text-muted)]">{a.short}</p>
+                </div>
+                <p className="text-sm font-bold text-white sm:text-right shrink-0">{a.price}</p>
+              </div>
+            ))}
+          </div>
+          <div className="text-center mt-6">
+            <Link href="/services" className="text-sm text-brand-400 hover:underline">See what each service includes →</Link>
           </div>
         </div>
       </section>
 
       {/* ── FAQ ── */}
-      <section id="faq" className="section">
+      <section id="faq" className="section bg-[#0d1117]">
         <div className="container-site max-w-3xl">
           <Reveal className="text-center mb-10">
             <span className="badge mb-4">Questions</span>
@@ -284,20 +202,19 @@ export default function HomePage() {
               </details>
             ))}
           </div>
+          <p className="text-center mt-6 text-sm text-[var(--text-muted)]">More answers on the <Link href="/faq" className="text-brand-400 hover:underline">FAQ page</Link>.</p>
         </div>
       </section>
 
       {/* ── CTA ── */}
-      <section className="section bg-[#0d1117]">
+      <section className="section">
         <div className="container-site max-w-3xl text-center">
           <Reveal>
-            <h2 className="h2 mb-4">See it working for your business — free.</h2>
-            <p className="lead mb-8">Tell us about your business. We build your demo and text you when it&apos;s ready.</p>
+            <h2 className="h2 mb-4">Want to see it for your business first?</h2>
+            <p className="lead mb-8">Get a free demo. Gio builds it and texts you when it&apos;s ready. You only pay if you want it.</p>
             <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
               <Link href="/book" className="btn-primary px-10 py-4 text-base">Get my free demo <ArrowRight className="h-4 w-4" /></Link>
-              {phone && (
-                <a href={`tel:${phone.tel}`} className="btn-ghost px-10 py-4 text-base"><PhoneCall className="h-4 w-4" /> {phone.pretty}</a>
-              )}
+              <a href={SITE.stripeBundle} rel="noopener" className="btn-ghost px-10 py-4 text-base">Start now · ${PRICE.setup}</a>
             </div>
           </Reveal>
         </div>

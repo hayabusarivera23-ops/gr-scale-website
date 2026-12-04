@@ -7,11 +7,10 @@ import { Menu, X } from 'lucide-react'
 const LOGO = '/ChatGPT%20Image%20Jul%2012,%202026,%2003_38_02%20PM.png'
 
 const NAV_LINKS = [
-  { href: '/services',  label: 'Services' },
+  { href: '/#how',      label: 'How it works' },
   { href: '/pricing',   label: 'Pricing'  },
-  { href: '/demos',     label: 'Demos'    },
+  { href: '/demos',     label: 'Examples' },
   { href: '/about',     label: 'About'    },
-  { href: '/faq',       label: 'FAQ'      },
 ]
 
 export default function Navbar() {
