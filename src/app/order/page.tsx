@@ -7,7 +7,7 @@
  * Gio checks it, then texts a secure Stripe payment link.
  */
 
-import { Suspense, useEffect, useMemo, useRef, useState } from 'react'
+import { Suspense, useEffect, useMemo, useState } from 'react'
 import { useSearchParams } from 'next/navigation'
 import Link from 'next/link'
 import {
@@ -27,6 +27,12 @@ const ICONS: Record<ItemId, typeof Globe> = { bundle: Package, website: Globe, g
 
 const input = 'w-full rounded-lg border border-white/10 bg-white/5 px-4 py-3 text-base text-white placeholder:text-[var(--text-dim)] focus:border-brand-500/50 focus:outline-none focus:ring-1 focus:ring-brand-500/30 transition'
 const label = 'text-xs font-medium text-[var(--text-dim)] uppercase tracking-wider mb-1.5 block'
+
+/** The summary is drawn twice (beside the form on desktop, inside it on phones); scroll to the one that shows. */
+function showSummary() {
+  const els = Array.from(document.querySelectorAll<HTMLElement>('[data-order-summary]'))
+  ;(els.find(e => e.offsetParent !== null) ?? els[0])?.scrollIntoView({ behavior: 'smooth', block: 'center' })
+}
 
 export default function OrderPage() {
   return (
@@ -89,7 +95,6 @@ function OrderInner() {
   })
   const biz = usePrefillIndustry(f.industry, v => setF(x => ({ ...x, industry: v })))
   const c = copyFor(biz)
-  const summaryRef = useRef<HTMLDivElement>(null)
 
   const items = useMemo(() => cleanItems(sel), [sel])
   const totals = useMemo(() => orderTotals(sel), [sel])
@@ -135,7 +140,7 @@ function OrderInner() {
   if (sent) return <SentScreen sent={sent} />
 
   const summary = (
-    <div ref={summaryRef} id="o-summary" className="card">
+    <div data-order-summary className="card">
       <div className="flex items-center gap-2 mb-4"><ShoppingCart className="h-5 w-5 text-brand-400" /><h2 className="text-lg font-bold text-white">Your order</h2></div>
       {items.length === 0 ? (
         <p className="text-sm text-[var(--text-muted)]">Nothing picked yet. Tap the services you want and your total shows up here.</p>
@@ -334,7 +339,7 @@ function OrderInner() {
               <p className="text-xs text-[var(--text-muted)]">{items.length} {items.length === 1 ? 'service' : 'services'}</p>
               <p className="text-sm font-bold text-white truncate">${totals.setup} setup + ${totals.monthly}/mo</p>
             </div>
-            <button type="button" onClick={() => summaryRef.current?.scrollIntoView({ behavior: 'smooth', block: 'center' })}
+            <button type="button" onClick={showSummary}
               className="inline-flex items-center gap-1.5 rounded-xl bg-brand-500 px-4 py-2.5 text-sm font-bold text-white shadow-lg shadow-brand-500/25">
               Review order <ArrowRight className="h-4 w-4" />
             </button>
