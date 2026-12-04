@@ -9,12 +9,14 @@
 
 import { useEffect, useState } from 'react'
 import Link from 'next/link'
+import { usePathname } from 'next/navigation'
 import { Phone, X } from 'lucide-react'
 import { SITE } from '@/lib/site'
 
 export default function MobileActionBar() {
   const [visible, setVisible] = useState(false)
   const [dismissed, setDismissed] = useState(true) // start hidden until mount check
+  const path = usePathname()
 
   useEffect(() => {
     try {
@@ -32,7 +34,8 @@ export default function MobileActionBar() {
     try { window.sessionStorage.setItem('gr-actionbar-dismissed', '1') } catch { /* private mode */ }
   }
 
-  if (dismissed) return null
+  // The order page has its own running-total bar.
+  if (dismissed || path === '/order') return null
 
   return (
     <div

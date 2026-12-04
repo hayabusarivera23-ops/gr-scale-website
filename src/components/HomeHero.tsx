@@ -26,7 +26,7 @@ export default function HomeHero() {
           <p className="mx-auto mb-8 max-w-xl text-lg text-[var(--text-muted)] lg:mx-0">
             When you can&apos;t pick up, the caller gets a text in seconds with your booking link. We also build your website and set up your Google profile. You just keep working.
           </p>
-          <div className="mb-8 flex flex-col items-center gap-3 sm:flex-row sm:justify-center lg:justify-start">
+          <div className="mb-4 flex flex-col items-center gap-3 sm:flex-row sm:justify-center lg:justify-start">
             <Magnetic>
               <Link href="/book" className="btn-primary pulse-glow px-7 py-4 text-base">
                 Get a free demo <ArrowRight className="h-4 w-4" />
@@ -36,6 +36,9 @@ export default function HomeHero() {
               Start now · ${PRICE.setup}
             </a>
           </div>
+          <p className="mb-8 text-sm text-[var(--text-muted)]">
+            Only need some of it? <Link href="/order" className="font-semibold text-brand-400 hover:underline">Build your own order →</Link>
+          </p>
           <BizPicker />
           <div className="mt-8 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-sm text-[var(--text-muted)] lg:justify-start">
             {['Free demo first', 'Website live in 48 hours', 'You keep your number', 'No contracts'].map(t => (

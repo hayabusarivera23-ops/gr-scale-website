@@ -9,6 +9,7 @@ const LOGO = '/ChatGPT%20Image%20Jul%2012,%202026,%2003_38_02%20PM.png'
 const NAV_LINKS = [
   { href: '/#how',      label: 'How it works' },
   { href: '/pricing',   label: 'Pricing'  },
+  { href: '/order',     label: 'Build your order' },
   { href: '/demos',     label: 'Examples' },
   { href: '/about',     label: 'About'    },
 ]

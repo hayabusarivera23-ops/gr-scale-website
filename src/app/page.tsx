@@ -83,6 +83,7 @@ export default function HomePage() {
                 <div className="flex flex-col gap-3 min-w-[220px]">
                   <a href={SITE.stripeBundle} rel="noopener" className="btn-primary justify-center px-6 py-4 text-base">Start now <ArrowRight className="h-4 w-4" /></a>
                   <Link href="/book?plan=Front%20Desk%20Bundle" className="btn-ghost justify-center px-6 py-3">Get a free demo first</Link>
+                  <Link href="/order?items=bundle" className="text-center text-sm text-brand-400 hover:underline">Or pick your own services →</Link>
                 </div>
               </div>
             </div>
@@ -162,7 +163,7 @@ export default function HomePage() {
           <Reveal className="text-center mb-8">
             <span className="badge mb-4">Only need one piece?</span>
             <h2 className="h2 mb-3">Single services</h2>
-            <p className="lead">Most businesses get the bundle. You can also get one service on its own.</p>
+            <p className="lead">Most businesses get the bundle. You can also pick just the services you want, like a cart.</p>
           </Reveal>
           <div className="card !p-0 divide-y divide-white/5">
             {AGENTS.map(a => (
@@ -178,7 +179,8 @@ export default function HomePage() {
               </div>
             ))}
           </div>
-          <div className="text-center mt-6">
+          <div className="mt-6 flex flex-col items-center gap-3">
+            <Link href="/order" className="btn-primary px-8 py-4 text-base">Build your order <ArrowRight className="h-4 w-4" /></Link>
             <Link href="/services" className="text-sm text-brand-400 hover:underline">See what each service includes →</Link>
           </div>
         </div>
